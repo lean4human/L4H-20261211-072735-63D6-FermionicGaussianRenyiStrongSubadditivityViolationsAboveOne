@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-072735-63D6-FermionicGaussianRenyiStrongSubadditivityViolationsAboveOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a set of modes \\(X\\), let \\(\\Gamma_X\\) be the principal submatrix of \\(\\Gamma\\) that retains both Majorana coordinates of each mode in \\(X\\). For a finite real order \\(\\alpha>1\\), define\n\n$$\np_t=\\frac{1+t}{2},\\qquad q_t=\\frac{1-t}{2},\\qquad\nS_\\alpha(\\Gamma_X)=\\frac12\\sum_{t\\in\\operatorname{spec}(i\\Gamma_X)}\n  \\frac{\\log(p_t^\\alpha+q_t^\\alpha)}{1-\\alpha}.\n$$\n\nCount eigenvalues with multiplicity and take the natural logarithm.\n\nIs it true that for every finite real order \\(\\alpha>1\\) there exist a finite number of modes \\(n\\), a physical fermionic Gaussian covariance \\(\\Gamma\\), and a partition of all its modes into three nonempty sets \\(A,B,C\\) such that the following strict inequality holds?\n\n$$\nS_\\alpha(\\Gamma_{A\\cup B})+S_\\alpha(\\Gamma_{B\\cup C})\n-S_\\alpha(\\Gamma_{A\\cup B\\cup C})-S_\\alpha(\\Gamma_B)<0.\n$$\n\nThe mode number, covariance, and partition may depend on the order.",
+          "title": "Strong subadditivity violations for fermionic Gaussian Rényi entropy at every order above one",
+          "value": "Witnesses at every order above one would establish the upper boundary of the proposed fermionic validity interval when combined with strong subadditivity on that interval."
+        },
+        "zh": {
+          "statement": "对模集合 \\(X\\)，同时保留其中每个模的两个马约拉纳坐标，得到 \\(\\Gamma\\) 的主子矩阵 \\(\\Gamma_X\\)。对有限实数阶 \\(\\alpha>1\\)，定义\n\n$$\np_t=\\frac{1+t}{2},\\qquad q_t=\\frac{1-t}{2},\\qquad\nS_\\alpha(\\Gamma_X)=\\frac12\\sum_{t\\in\\operatorname{spec}(i\\Gamma_X)}\n  \\frac{\\log(p_t^\\alpha+q_t^\\alpha)}{1-\\alpha}.\n$$\n\n特征值按重数计入，对数取自然对数。\n\n是否对每个有限实数阶 \\(\\alpha>1\\)，都存在有限模数 \\(n\\)、一个物理费米高斯协方差矩阵 \\(\\Gamma\\)，以及将全部模分成三个非空集合 \\(A,B,C\\) 的分拆，使下式成立？\n\n$$\nS_\\alpha(\\Gamma_{A\\cup B})+S_\\alpha(\\Gamma_{B\\cup C})\n-S_\\alpha(\\Gamma_{A\\cup B\\cup C})-S_\\alpha(\\Gamma_B)<0.\n$$\n\n模数、协方差和分拆均可依赖于阶数。",
+          "title": "费米高斯 Rényi 熵在每个大于一的阶数上是否存在强次可加性违例",
+          "value": "若每个大于一的阶数均有违例，再结合猜想区间上的强次可加性，即可确定费米高斯情形下成立区间的上端点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giancarlo Camilo",
+          "Gabriel T. Landi",
+          "Sebas Eliëns"
+        ],
+        "locator": "Section Four, subsection B, page six, final paragraph after Equation Forty-Nine. The sentence beginning “The most reasonable possibility” proposes one as the threshold above which violations occur.",
+        "path": "README.md",
+        "prior_credit": "Camilo, Landi and Eliëns propose one as the threshold. Figure Two reports numerical evidence near a threshold of about one point three, and the adjacent discussion records searches without counterexamples between one and the observed threshold. The authors give subadditivity counterexamples at every order above two. Adjoining an independent conditioning mode makes those counterexamples violations of strong subadditivity.",
+        "revision": "dafc0d04dc98662a65def49d29f04a9d10a3e81e",
+        "sha256": "063517d38c061da472b3092262d8288d3a54d49da6ca0a9eee9351a37e20cfd6"
+      },
+      "state": "preparing",
+      "target_digest": "48005b780c44da824b3ba9aa10e22367142a785680bc200ddf941f367f93ded7"
+    }
+  }
 }
