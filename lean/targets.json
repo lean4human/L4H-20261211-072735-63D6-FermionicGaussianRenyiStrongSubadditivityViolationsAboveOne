@@ -24,6 +24,30 @@
           "value": "若每个大于一的阶数均有违例，再结合猜想区间上的强次可加性，即可确定费米高斯情形下成立区间的上端点。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one and infinite order are outside the formula and target. The endpoint eigenvalues of both signs are admitted. A zero probability contributes zero to the sum of powers and the complementary probability contributes one.",
+        "correspondence": {
+          "conclusion": "For each such order the sum of the entropies of the first and middle parts together and the middle and last parts together, less the full entropy and the middle entropy, must be strictly negative for some witness.",
+          "correspondence": "Real order precedes all witness binders. The matrix index selects both coordinates by each mode and the spectrum is counted with multiplicity. The concluding strict inequality is the negative side of Equation Six.",
+          "definitions": "Equations Twenty through Twenty-Four and Twenty-Seven through Thirty specify paired Majorana coordinates, the physical skew covariance, its paired spectrum and the fermionic Rényi entropy. Reduction keeps the corresponding principal block.",
+          "hypotheses": "Fix a finite real order strictly greater than one. Physicality consists of real skew symmetry and positive semidefiniteness of the identity minus the Hermitian covariance transform. A witness has a finite mode set partitioned into three nonempty parts.",
+          "reviewer": "site-review-p5qjG1zb4vnHXqjw03sRZ7MJ4YAvANXV093LOVjUGc8",
+          "scope": "This is the separate upper-threshold question from the three original authors. Figure Two is numerical evidence. The lower-order validity conjecture and the bosonic results have separate scope.",
+          "source_statement": "Section Four, subsection B, page six, final paragraph after Equation Forty-Nine of version two. The authors call one the likely actual threshold above which fermionic Gaussian strong subadditivity is violated."
+        },
+        "dependencies": "The correspondence uses the paper’s physical covariance criterion, the paired Hermitian spectrum and entropy additivity on direct sums. The target uses Mathlib matrices, finite summation, real powers and natural logarithms and imports no external solution.",
+        "domains": "The order is a real number, the mode count is a natural number and each part is a finite set of those mode indices. The matrix entries are real and its transformed principal matrices have real eigenvalues.",
+        "evidence": {
+          "audit_sha256": "161879909e6f8667626de1acc2a865f727bab3d1359a2069e90851a8d89c6eb0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5aa66e4f0cd641cfc81dcee810fd3f579cd52e87018cb93a5ab9630e063a4c8c"
+        },
+        "nonvacuity": "The order domain includes finite orders arbitrarily close to one from above, as well as order two. The physical partition domain is inhabited by the zero skew covariance on three modes partitioned into singletons. That product example has zero difference, so the strict inequality is a substantive further condition.",
+        "preparer": "site-publication-dafc0d04dc98662a65def49d29f04a9d10a3e81e",
+        "reviewer": "site-review-p5qjG1zb4vnHXqjw03sRZ7MJ4YAvANXV093LOVjUGc8",
+        "source_sha256": "063517d38c061da472b3092262d8288d3a54d49da6ca0a9eee9351a37e20cfd6",
+        "target_digest": "48005b780c44da824b3ba9aa10e22367142a785680bc200ddf941f367f93ded7"
+      },
       "source": {
         "authors": [
           "Giancarlo Camilo",
@@ -36,7 +60,7 @@
         "revision": "dafc0d04dc98662a65def49d29f04a9d10a3e81e",
         "sha256": "063517d38c061da472b3092262d8288d3a54d49da6ca0a9eee9351a37e20cfd6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "48005b780c44da824b3ba9aa10e22367142a785680bc200ddf941f367f93ded7"
     }
   }
