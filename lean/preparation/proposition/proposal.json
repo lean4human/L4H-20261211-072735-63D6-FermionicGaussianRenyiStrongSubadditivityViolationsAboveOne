@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every finite real order \\(\\alpha>1\\) there exist a finite number of modes \\(n\\), a physical fermionic Gaussian covariance \\(\\Gamma\\), and a partition of all its modes into three nonempty sets \\(A,B,C\\) such that the following strict inequality holds?",
+      "id": "order-and-witnesses",
+      "lean_fragment": "    ∀ α : ℝ, 1 < α →\n      ∃ (n : ℕ) (Γ : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ)\n        (A B C : Finset (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A physical covariance on \\(n\\) fermionic modes is a real \\(2n\\times 2n\\) matrix satisfying \\(\\Gamma^{\\mathsf T}=-\\Gamma\\) and \\(I-i\\Gamma\\succeq 0\\), where \\(I\\) is the identity and the order is the Hermitian positive semidefinite order.",
+      "id": "physical-covariance",
+      "lean_fragment": "        let H : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℂ :=\n          Complex.I • Γ.map Complex.ofReal\n        Γ.transpose = -Γ ∧\n          ((1 : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℂ) - H).PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a partition of all its modes into three nonempty sets \\(A,B,C\\) such that the following strict inequality holds?",
+      "id": "all-modes-tripartition",
+      "lean_fragment": "          A.Nonempty ∧ B.Nonempty ∧ C.Nonempty ∧\n          Disjoint A B ∧ Disjoint A C ∧ Disjoint B C ∧\n          A ∪ B ∪ C = Finset.univ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set of modes \\(X\\), let \\(\\Gamma_X\\) be the principal submatrix of \\(\\Gamma\\) that retains both Majorana coordinates of each mode in \\(X\\).",
+      "id": "paired-mode-restriction",
+      "lean_fragment": "          let S := fun X : Finset (Fin n) =>\n            let sub := H.submatrix\n              (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)\n              (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np_t=\\frac{1+t}{2},\\qquad q_t=\\frac{1-t}{2},\\qquad\nS_\\alpha(\\Gamma_X)=\\frac12\\sum_{t\\in\\operatorname{spec}(i\\Gamma_X)}\n  \\frac{\\log(p_t^\\alpha+q_t^\\alpha)}{1-\\alpha}.\n$$\n\nCount eigenvalues with multiplicity and take the natural logarithm.",
+      "id": "spectral-entropy",
+      "lean_fragment": "            if h : sub.IsHermitian then\n              (1 / 2 : ℝ) * ∑ j,\n                let t := h.eigenvalues j\n                Real.log (Real.rpow ((1 + t) / 2) α + Real.rpow ((1 - t) / 2) α) /\n                  (1 - α)\n            else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each \\(i\\Gamma_X\\) has real spectrum in \\([-1,1]\\). The endpoints \\(t=\\pm1\\) are allowed, with \\(0^\\alpha=0\\).",
+      "id": "spectral-domain-and-endpoints",
+      "lean_fragment": "            let sub := H.submatrix\n              (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)\n              (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)\n            if h : sub.IsHermitian then\n              (1 / 2 : ℝ) * ∑ j,\n                let t := h.eigenvalues j\n                Real.log (Real.rpow ((1 + t) / 2) α + Real.rpow ((1 - t) / 2) α) /\n                  (1 - α)\n            else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_\\alpha(\\Gamma_{A\\cup B})+S_\\alpha(\\Gamma_{B\\cup C})\n-S_\\alpha(\\Gamma_{A\\cup B\\cup C})-S_\\alpha(\\Gamma_B)<0.\n$$",
+      "id": "strict-negative-four-term-difference",
+      "lean_fragment": "          S (A ∪ B) + S (B ∪ C) - S (A ∪ B ∪ C) - S B < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dafc0d04dc98662a65def49d29f04a9d10a3e81e",
+  "reading": {
+    "en": {
+      "contribution": "The target states the sharpness question using a real fermionic covariance, principal restrictions to complete pairs of Majorana coordinates, and a four-term entropy difference. It lets the covariance and the full tripartition depend on the order.",
+      "credit": "Giancarlo Camilo, Gabriel T. Landi and Sebas Eliëns proposed the threshold in their 2018 preprint. Their figure gives numerical evidence and their analytic two-mode construction concerns ordinary subadditivity above order two. A separate independent conditioning mode transfers that partial range to strong subadditivity.",
+      "motivation": "Camilo, Landi and Eliëns asked whether one is the sharp upper boundary for strong subadditivity of fermionic Gaussian Rényi entropy. Testing sharpness requires a strict violation at each finite real order greater than one. The number of modes may grow as the order varies.",
+      "statement": "For a set of modes \\(X\\), let \\(\\Gamma_X\\) be the principal submatrix of \\(\\Gamma\\) that retains both Majorana coordinates of each mode in \\(X\\). For a finite real order \\(\\alpha>1\\), define\n\n$$\np_t=\\frac{1+t}{2},\\qquad q_t=\\frac{1-t}{2},\\qquad\nS_\\alpha(\\Gamma_X)=\\frac12\\sum_{t\\in\\operatorname{spec}(i\\Gamma_X)}\n  \\frac{\\log(p_t^\\alpha+q_t^\\alpha)}{1-\\alpha}.\n$$\n\nCount eigenvalues with multiplicity and take the natural logarithm.\n\nIs it true that for every finite real order \\(\\alpha>1\\) there exist a finite number of modes \\(n\\), a physical fermionic Gaussian covariance \\(\\Gamma\\), and a partition of all its modes into three nonempty sets \\(A,B,C\\) such that the following strict inequality holds?\n\n$$\nS_\\alpha(\\Gamma_{A\\cup B})+S_\\alpha(\\Gamma_{B\\cup C})\n-S_\\alpha(\\Gamma_{A\\cup B\\cup C})-S_\\alpha(\\Gamma_B)<0.\n$$\n\nThe mode number, covariance, and partition may depend on the order.",
+      "title": "Strong subadditivity violations for fermionic Gaussian Rényi entropy at every order above one"
+    },
+    "zh": {
+      "contribution": "目标用实费米协方差及其保留完整马约拉纳坐标对的主子矩阵，表述三方系统的四项熵差。每个阶数分别选取物理协方差与覆盖所有模式的非空三分拆。",
+      "credit": "阈值猜想来自 Giancarlo Camilo、Gabriel T. Landi 和 Sebas Eliëns 的二〇一八年预印本。作者报告了数值证据，并给出二阶以上的解析双模次可加性违例。加入独立条件模可把这一部分结果转成强次可加性违例。",
+      "motivation": "Camilo、Landi 与 Eliëns 提出费米高斯 Rényi 熵强次可加性的上端点可能恰为一。检验这个阈值需要对每个严格大于一的有限实数阶都找到一个严格违例，并允许所需模数随阶数变化。",
+      "statement": "对模集合 \\(X\\)，同时保留其中每个模的两个马约拉纳坐标，得到 \\(\\Gamma\\) 的主子矩阵 \\(\\Gamma_X\\)。对有限实数阶 \\(\\alpha>1\\)，定义\n\n$$\np_t=\\frac{1+t}{2},\\qquad q_t=\\frac{1-t}{2},\\qquad\nS_\\alpha(\\Gamma_X)=\\frac12\\sum_{t\\in\\operatorname{spec}(i\\Gamma_X)}\n  \\frac{\\log(p_t^\\alpha+q_t^\\alpha)}{1-\\alpha}.\n$$\n\n特征值按重数计入，对数取自然对数。\n\n是否对每个有限实数阶 \\(\\alpha>1\\)，都存在有限模数 \\(n\\)、一个物理费米高斯协方差矩阵 \\(\\Gamma\\)，以及将全部模分成三个非空集合 \\(A,B,C\\) 的分拆，使下式成立？\n\n$$\nS_\\alpha(\\Gamma_{A\\cup B})+S_\\alpha(\\Gamma_{B\\cup C})\n-S_\\alpha(\\Gamma_{A\\cup B\\cup C})-S_\\alpha(\\Gamma_B)<0.\n$$\n\n模数、协方差和分拆均可依赖于阶数。",
+      "title": "费米高斯 Rényi 熵在每个大于一的阶数上是否存在强次可加性违例"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-072735-63D6-FermionicGaussianRenyiStrongSubadditivityViolationsAboveOne",
+  "review_scope": {
+    "boundary_cases": "Order one and infinite order are outside the formula and target. The endpoint eigenvalues of both signs are admitted. A zero probability contributes zero to the sum of powers and the complementary probability contributes one.",
+    "correspondence": {
+      "conclusion": "For each such order the sum of the entropies of the first and middle parts together and the middle and last parts together, less the full entropy and the middle entropy, must be strictly negative for some witness.",
+      "correspondence": "Real order precedes all witness binders. The matrix index selects both coordinates by each mode and the spectrum is counted with multiplicity. The concluding strict inequality is the negative side of Equation Six.",
+      "definitions": "Equations Twenty through Twenty-Four and Twenty-Seven through Thirty specify paired Majorana coordinates, the physical skew covariance, its paired spectrum and the fermionic Rényi entropy. Reduction keeps the corresponding principal block.",
+      "hypotheses": "Fix a finite real order strictly greater than one. Physicality consists of real skew symmetry and positive semidefiniteness of the identity minus the Hermitian covariance transform. A witness has a finite mode set partitioned into three nonempty parts.",
+      "reviewer": "site-review-p5qjG1zb4vnHXqjw03sRZ7MJ4YAvANXV093LOVjUGc8",
+      "scope": "This is the separate upper-threshold question from the three original authors. Figure Two is numerical evidence. The lower-order validity conjecture and the bosonic results have separate scope.",
+      "source_statement": "Section Four, subsection B, page six, final paragraph after Equation Forty-Nine of version two. The authors call one the likely actual threshold above which fermionic Gaussian strong subadditivity is violated."
+    },
+    "dependencies": "The correspondence uses the paper’s physical covariance criterion, the paired Hermitian spectrum and entropy additivity on direct sums. The target uses Mathlib matrices, finite summation, real powers and natural logarithms and imports no external solution.",
+    "domains": "The order is a real number, the mode count is a natural number and each part is a finite set of those mode indices. The matrix entries are real and its transformed principal matrices have real eigenvalues.",
+    "nonvacuity": "The order domain includes finite orders arbitrarily close to one from above, as well as order two. The physical partition domain is inhabited by the zero skew covariance on three modes partitioned into singletons. That product example has zero difference, so the strict inequality is a substantive further condition.",
+    "preparer": "site-publication-dafc0d04dc98662a65def49d29f04a9d10a3e81e",
+    "reviewer": "site-review-p5qjG1zb4vnHXqjw03sRZ7MJ4YAvANXV093LOVjUGc8",
+    "source_sha256": "063517d38c061da472b3092262d8288d3a54d49da6ca0a9eee9351a37e20cfd6",
+    "target_digest": "48005b780c44da824b3ba9aa10e22367142a785680bc200ddf941f367f93ded7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giancarlo Camilo",
+      "Gabriel T. Landi",
+      "Sebas Eliëns"
+    ],
+    "locator": "Section Four, subsection B, page six, final paragraph after Equation Forty-Nine. The sentence beginning “The most reasonable possibility” proposes one as the threshold above which violations occur.",
+    "path": "README.md",
+    "prior_credit": "Camilo, Landi and Eliëns propose one as the threshold. Figure Two reports numerical evidence near a threshold of about one point three, and the adjacent discussion records searches without counterexamples between one and the observed threshold. The authors give subadditivity counterexamples at every order above two. Adjoining an independent conditioning mode makes those counterexamples violations of strong subadditivity.",
+    "revision": "dafc0d04dc98662a65def49d29f04a9d10a3e81e",
+    "sha256": "063517d38c061da472b3092262d8288d3a54d49da6ca0a9eee9351a37e20cfd6"
+  },
+  "source_digest": "063517d38c061da472b3092262d8288d3a54d49da6ca0a9eee9351a37e20cfd6",
+  "sources": {
+    "README.md": {
+      "sha256": "063517d38c061da472b3092262d8288d3a54d49da6ca0a9eee9351a37e20cfd6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ α : ℝ, 1 < α →\n      ∃ (n : ℕ) (Γ : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ)\n        (A B C : Finset (Fin n)),\n        let H : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℂ :=\n          Complex.I • Γ.map Complex.ofReal\n        Γ.transpose = -Γ ∧\n          ((1 : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℂ) - H).PosSemidef ∧\n          A.Nonempty ∧ B.Nonempty ∧ C.Nonempty ∧\n          Disjoint A B ∧ Disjoint A C ∧ Disjoint B C ∧\n          A ∪ B ∪ C = Finset.univ ∧\n          let S := fun X : Finset (Fin n) =>\n            let sub := H.submatrix\n              (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)\n              (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)\n            if h : sub.IsHermitian then\n              (1 / 2 : ℝ) * ∑ j,\n                let t := h.eigenvalues j\n                Real.log (Real.rpow ((1 + t) / 2) α + Real.rpow ((1 - t) / 2) α) /\n                  (1 - α)\n            else 0\n          S (A ∪ B) + S (B ∪ C) - S (A ∪ B ∪ C) - S B < 0\n",
+    "state": "preparing",
+    "target_digest": "48005b780c44da824b3ba9aa10e22367142a785680bc200ddf941f367f93ded7"
+  },
+  "target_id": "proposition"
+}

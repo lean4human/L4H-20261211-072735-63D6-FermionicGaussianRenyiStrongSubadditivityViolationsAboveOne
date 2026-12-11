@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one and infinite order lie outside this quantification. There is no positive separation from one and no bound on the mode count.",
+      "clause": "order-and-witnesses",
+      "conclusion": "The sentence asks for a strict violation at each eligible order, letting the number of modes, matrix and partition vary with the order.",
+      "definitions": "The natural number counts complete fermionic modes and the three finite sets name the subsystems of that same covariance.",
+      "dependencies": "The reading is grounded in the limiting value above which violations occur in the final paragraph of subsection B and the orderwise regime question at the opening of Section Four.",
+      "hypotheses": "The implication tests the order against one before demanding witnesses with the physicality and partition conditions below.",
+      "nonvacuity": "Orders between one and the observed threshold are genuinely included. The random sample cannot stand in for the full universal order range.",
+      "quantifiers": "Every finite real order strictly greater than one is chosen before the existential mode count, covariance and subsystem binders.",
+      "scope_and_credit": "The orderwise sharpness question belongs to Camilo, Landi and Eliëns. Their separate nonnegativity conjecture at orders zero through one has the opposite witness structure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness admits a kernel, including pure spectral modes. No strictly positive uncertainty bound is required.",
+      "clause": "physical-covariance",
+      "conclusion": "These are Equation Twenty-Three with the sign reversed and the skew symmetry of Equation Twenty-Two. They limit the witnesses used in the final strict inequality.",
+      "definitions": "The product index has two Majorana coordinates per mode. The transform is multiplication by the imaginary unit after coercing the entries to complex numbers.",
+      "dependencies": "The Lean fragment combines the real transpose equation and complex matrix positive semidefiniteness from Mathlib under the paper’s fermionic convention.",
+      "hypotheses": "Real transpose equals the negative matrix, and the identity minus the transform is positive semidefinite in the complex Hermitian sense.",
+      "nonvacuity": "The zero covariance is physical because its transform vanishes and the uncertainty matrix is the identity. The physicality condition therefore admits witnesses to the background assumptions.",
+      "quantifiers": "For each witness mode count one real square covariance and its corresponding complex transform are used throughout.",
+      "scope_and_credit": "The 2018 paper gives the criterion in subsection B of Section Two. No bosonic symplectic trigger or matrix positivity condition on the real covariance is introduced.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty first or last part gives zero difference. If the middle part is empty, a new independent maximally mixed mode can be put in it without changing the difference.",
+      "clause": "all-modes-tripartition",
+      "conclusion": "The full term uses the modes of the whole tripartition and the condition preserves the strict-violation question on the original three-party reductions.",
+      "definitions": "A partition of all modes consists of three nonempty pairwise disjoint finite sets whose union is the universe of modes.",
+      "dependencies": "If a larger ambient system is present, reduce to the union first. The principal restriction inherits physicality and leaves the four entropies unchanged. The independent-mode extension is a physical covariance direct sum.",
+      "hypotheses": "Lean states each nonemptiness and disjointness condition and equates the union to the complete mode set.",
+      "nonvacuity": "Three singleton parts on three modes exhibit a legal partition. Appending a conditioning mode adds its entropy with coefficients plus one, plus one, minus one and minus one.",
+      "quantifiers": "The parts are chosen existentially with the covariance and order. Their elements are mode indices of the same finite system.",
+      "scope_and_credit": "The packet formalizes the tripartite covariance in Equation Forty-Nine. The independent conditioning mode also shows the existential range is unchanged by the paper’s mixed-state restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Restriction to all modes gives the original matrix up to reindexing. Empty restrictions have empty spectrum, while the four evaluated restrictions here are nonempty.",
+      "clause": "paired-mode-restriction",
+      "conclusion": "Restriction of the Hermitian transform equals the transform of the principal covariance, so each of the four spectrum inputs is the stated reduced system.",
+      "definitions": "The principal submatrix uses the subtype of mode-coordinate pairs whose first coordinate is in the selected mode set, with the same inclusion on rows and columns.",
+      "dependencies": "The partial trace preserves the Gaussian state and discards the corresponding covariance blocks, as described at the beginning of Section Four and applied in Equation Forty-Nine.",
+      "hypotheses": "The whole matrix has two coordinates for each mode. Testing membership only on the first coordinate prevents the removal of just one coordinate of a mode.",
+      "nonvacuity": "A singleton part retains exactly two Majorana coordinates. The nonempty conditions on all three parties give legal reduced systems throughout.",
+      "quantifiers": "The same restriction is defined for any finite set of modes and is evaluated at the four unions and parts in the conclusion.",
+      "scope_and_credit": "This is the fermionic principal reduction, with no symplectic eigenvalues and no independent choices of density matrices for different subsystems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a signed endpoint one probability is zero and the other is one. The logarithm is then the logarithm of one and the contribution is zero.",
+      "clause": "spectral-entropy",
+      "conclusion": "The summand matches Equation Twenty-Seven. The entropy integrand is even, so halving the full indexed sum agrees with Equations Twenty-Nine and Thirty.",
+      "definitions": "The probabilities are one plus and one minus the real eigenvalue, each divided by two. Their real powers are added before taking the natural logarithm.",
+      "dependencies": "Mathlib supplies the indexed eigenvalues of a Hermitian matrix, real powers and the natural logarithm. Real skew symmetry guarantees the Hermitian branch for each restriction.",
+      "hypotheses": "Physicality ensures the probabilities are nonnegative and sum to one. Their sum of positive-order powers is positive and one minus the order is nonzero.",
+      "nonvacuity": "The maximally mixed one-mode covariance has two zero eigenvalues and yields one logarithm of two after folding the multiplicities by one half.",
+      "quantifiers": "The local entropy function evaluates once per subsystem and sums over all eigenvalue indices with their multiplicities for the same fixed order.",
+      "scope_and_credit": "The formula is the fermionic definition from Section Two, subsection B. The reference to Equation Sixteen in the final fermionic paragraph points to the bosonic expression and is a cross-reference slip.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The signed unit eigenvalues are admitted. At either one the zero base has positive exponent and the sum of powers stays equal to one.",
+      "clause": "spectral-domain-and-endpoints",
+      "conclusion": "Every spectral argument lies between minus one and one inclusive, making the powers in the entropy formula valid on the entire physical domain.",
+      "definitions": "Real skew symmetry implies Hermiticity after multiplying by the imaginary unit. The two signs of each eigenvalue come from skew symmetry and complex conjugation.",
+      "dependencies": "The Hermitian spectral theorem, preservation of positive semidefiniteness under principal restriction and the conjugate-pair relation justify the calculation. The fallback branch therefore cannot affect a physical witness.",
+      "hypotheses": "The principal restriction of the positive semidefinite uncertainty matrix bounds its transformed eigenvalues from above by one. Pair symmetry supplies the lower bound.",
+      "nonvacuity": "The zero skew matrix demonstrates interior spectral values. A physical unit skew block demonstrates the endpoints without forcing the uncertainty matrix to be strictly positive.",
+      "quantifiers": "The endpoint convention holds at every spectral index of each principal transformed covariance and for every order in the target.",
+      "scope_and_credit": "This is the closed interval stated with Equation Twenty-Four. Endpoint conventions at order zero and the von Neumann formula at order one belong to the adjacent validity problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An equality example does not qualify as a violation. The requirement includes order two and all finite real orders immediately above one.",
+      "clause": "strict-negative-four-term-difference",
+      "conclusion": "Equation Six gives this exact signed four-term difference. Strict negativity is the violation of the nonnegative strong subadditivity inequality.",
+      "definitions": "The two positive terms use the first and middle union and the middle and last union. The subtracted terms use the three-part union and the middle part alone.",
+      "dependencies": "The sign and order of terms are checked against Equation Six. Direct-sum entropy additivity explains why a two-mode subadditivity violation transfers to the three-party expression.",
+      "hypotheses": "All four entropies use principal restrictions of the same physical covariance, the same Rényi order and the same natural logarithm.",
+      "nonvacuity": "A product covariance may give zero, so legality alone does not witness the conjecture. The source’s two-mode negative difference with an independent middle part covers the partial range above two.",
+      "quantifiers": "After fixing the order, some legal finite covariance and tripartition must make this strict inequality true.",
+      "scope_and_credit": "The original limiting-threshold conjecture is credited to Camilo, Landi and Eliëns. Their numerical Figure Two and the analytic partial range do not establish the full target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5aa66e4f0cd641cfc81dcee810fd3f579cd52e87018cb93a5ab9630e063a4c8c",
+  "repository": "lean4human/L4H-20261211-072735-63D6-FermionicGaussianRenyiStrongSubadditivityViolationsAboveOne",
+  "reviewer_operation": "site-review-p5qjG1zb4vnHXqjw03sRZ7MJ4YAvANXV093LOVjUGc8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire frozen question is covered by the seven anchored clauses. The finite real order is fixed before the existential mode count, covariance and full nonempty partition. A reduction retains both Majorana coordinates of each selected mode. The physical skew covariance makes the transformed principal matrices Hermitian with spectrum in the closed signed unit interval. The even single-mode entropy is recovered by halving the full spectrum sum with multiplicity. The endpoint powers are defined and the final four-term difference uses the strict negative sign of a violation. The authors’ threshold proposal is distinct from their lower-order validity conjecture, their finite numerical searches and the partial analytic range above two.",
+  "source_digest": "063517d38c061da472b3092262d8288d3a54d49da6ca0a9eee9351a37e20cfd6",
+  "target_id": "proposition"
+}
